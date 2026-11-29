@@ -169,7 +169,9 @@ async def test_change_status_rejects_invalid_transition_with_409(client: AsyncCl
     response = await client.patch(f"/shipments/{shipment_id}/status", json={"status": "delivered"})
 
     assert response.status_code == 409
-    assert "Cannot change status" in response.json()["detail"]
+    assert response.json()["detail"] == (
+        "Shipment status transition from 'created' to 'delivered' is not allowed."
+    )
     current = await client.get(f"/shipments/{shipment_id}")
     history = await client.get(f"/shipments/{shipment_id}/history")
     assert current.json()["current_status"] == "created"
