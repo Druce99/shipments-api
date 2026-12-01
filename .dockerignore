@@ -8,3 +8,7 @@
 .mypy_cache
 .ruff_cache
 tests
+
+config.ini
+**/config.ini
+.coverage
