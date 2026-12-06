@@ -114,3 +114,25 @@ docker compose exec -T postgres psql -U shipments -d shipments_restore -v ON_ERR
 Каталог `backups/` исключён из Git.
 
 Не используйте `docker compose down -v`, если необходимо сохранить данные PostgreSQL.
+
+## Windows-сборка
+
+Для упаковки приложения используется PyInstaller в режиме onedir.
+
+Установка зависимостей для сборки:
+
+```cmd
+poetry install --with build
+```
+
+Сборка приложения:
+
+```cmd
+poetry run python -m PyInstaller --noconfirm --clean ShipmentTracker.spec
+```
+
+Результат сборки находится в каталоге `dist/ShipmentTracker`.
+
+Исполняемый файл необходимо распространять вместе с каталогом `_internal`. Конфигурация приложения хранится во внешнем файле `.env`.
+
+Инструкция по установке и запуску представлена в INSTALL.md.

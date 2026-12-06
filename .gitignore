@@ -23,3 +23,10 @@ __pycache__/
 # Database backups and local configuration
 backups/
 config.ini
+
+
+# PyInstaller build artifacts
+/build/
+/dist/
+/ShipmentTracker-release/
+/ShipmentTracker-release.zip
