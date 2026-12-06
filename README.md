@@ -80,3 +80,37 @@ poetry run python -m shipments_api.relay
   "detail": "Shipment status transition from 'created' to 'delivered' is not allowed."
 }
 ```
+
+## Хранение данных и сетевое взаимодействие
+
+Данные PostgreSQL сохраняются в именованном томе `postgres_data` и не удаляются при пересоздании контейнера.
+
+### Сетевое взаимодействие
+
+PostgreSQL подключён к пользовательской сети `backend` с драйвером `bridge`.
+
+Параметры подключения:
+
+- С хостовой системы: `127.0.0.1:5433`.
+- Из контейнеров сети backend: `postgres:5432`.
+
+Порт базы данных опубликован только на локальном интерфейсе хоста.
+
+### Резервное копирование
+
+Создание резервной копии:
+
+```cmd
+docker compose exec -T postgres pg_dump -U shipments -d shipments_db > backups\shipments_backup.sql
+```
+
+Восстановление в отдельную базу:
+
+```cmd
+docker compose exec postgres createdb -U shipments shipments_restore
+docker compose exec -T postgres psql -U shipments -d shipments_restore -v ON_ERROR_STOP=1 < backups\shipments_backup.sql
+```
+
+Каталог `backups/` исключён из Git.
+
+Не используйте `docker compose down -v`, если необходимо сохранить данные PostgreSQL.
