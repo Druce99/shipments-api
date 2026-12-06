@@ -19,3 +19,7 @@ __pycache__/
 
 # Claude Code
 .claude/settings.local.json
+
+# Database backups and local configuration
+backups/
+config.ini
